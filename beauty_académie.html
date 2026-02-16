@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace Divine - Institut de Formation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .font-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .gradient-gold {
+            background: linear-gradient(135deg, #d4a574 0%, #c9956c 50%, #b8845c 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(212, 165, 116, 0.25);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4a574, #c9956c);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #c9956c 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px -10px rgba(212, 165, 116, 0.5);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(circle at 20% 80%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(212, 165, 116, 0.05) 0%, transparent 30%);
+        }
+
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full font-body bg-stone-50 text-stone-800 overflow-auto">
+    <div id="app" class="w-full h-full">
+
+        <!--Navigation -->
+
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 gradient-gold rounded-full flex items-center justify-center">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 id="nav-title" class="font-heading text-2xl font-bold text-stone-800">Grace Divine
+                            </h1>
+                            <p class="text-xs text-stone-500 tracking-wider uppercase">Institut de Formation</p>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-8"><button onclick="showPage('home')"
+                            class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 active"
+                            data-page="home">Accueil</button> <button onclick="showPage('formations')"
+                            class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900"
+                            data-page="formations">Formations</button> <button onclick="showPage('services')"
+                            class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900"
+                            data-page="services">Services</button> <button onclick="showPage('packs')"
+                            class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900"
+                            data-page="packs">Packs</button> <button onclick="showPage('contact')"
+                            class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900"
+                            data-page="contact">Contact</button>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-stone-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!--Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <div class="px-4 py-4 space-y-3"><button onclick="showPage('home'); toggleMobileMenu();"
+                        class="block w-full text-left px-4 py-2 rounded-lg hover:bg-stone-100">Accueil</button> <button
+                        onclick="showPage('formations'); toggleMobileMenu();"
+                        class="block w-full text-left px-4 py-2 rounded-lg hover:bg-stone-100">Formations</button>
+                    <button onclick="showPage('services'); toggleMobileMenu();"
+                        class="block w-full text-left px-4 py-2 rounded-lg hover:bg-stone-100">Services</button> <button
+                        onclick="showPage('packs'); toggleMobileMenu();"
+                        class="block w-full text-left px-4 py-2 rounded-lg hover:bg-stone-100">Packs</button> <button
+                        onclick="showPage('contact'); toggleMobileMenu();"
+                        class="block w-full text-left px-4 py-2 rounded-lg hover:bg-stone-100">Contact</button>
+                </div>
+            </div>
+        </nav>
+
+        <!--Home Page -->
+
+        <section id="page-home" class="page pt-20">
+
+            <!--Hero Section-->
+
+            <div class="hero-pattern min-h-[600px] flex items-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-stone-50 via-stone-100/50 to-stone-50"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="fade-in">
+                            <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Institut de Formation
+                                Professionnelle</p>
+                            <h1 id="hero-title"
+                                class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-stone-800 leading-tight mb-6">
+                                Grace<br><span class="text-gradient">Divine</span></h1>
+                            <p id="hero-slogan" class="text-xl text-stone-600 mb-8 leading-relaxed">L'excellence au
+                                service de votre beauté. Formez-vous aux métiers de la beauté avec des professionnels
+                                passionnés.</p>
+                            <div class="flex flex-wrap gap-4"><button onclick="showPage('formations')"
+                                    class="btn-primary px-8 py-4 rounded-full text-white font-semibold"> Découvrir nos
+                                    formations </button> <button onclick="showPage('services')"
+                                    class="px-8 py-4 rounded-full border-2 border-stone-300 text-stone-700 font-semibold hover:border-amber-600 hover:text-amber-700 transition-all">
+                                    Nos services </button>
+                            </div>
+                        </div>
+
+                        <!-gros careau à l'acceuil avec une sorte de menu -->
+
+                            <div class="fade-in stagger-2 hidden lg:block">
+                                <div class="relative">
+                                    <div
+                                        class="w-80 h-80 mx-auto rounded-full gradient-gold opacity-20 blur-3xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    </div>
+                                    <div
+                                        class="relative bg-white rounded-3xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div class="bg-stone-100 rounded-2xl p-6 text-center">
+                                                <div class="text-4xl mb-2">
+                                                    💅
+                                                </div>
+                                                <p class="font-medium text-stone-700">Onglerie</p>
+                                            </div>
+                                            <div class="bg-stone-100 rounded-2xl p-6 text-center">
+                                                <div class="text-4xl mb-2">
+                                                    ✂️
+                                                </div>
+                                                <p class="font-medium text-stone-700">Coiffure</p>
+                                            </div>
+                                            <div class="bg-stone-100 rounded-2xl p-6 text-center">
+                                                <div class="text-4xl mb-2">
+                                                    💄
+                                                </div>
+                                                <p class="font-medium text-stone-700">Maquillage</p>
+                                            </div>
+                                            <div class="bg-stone-100 rounded-2xl p-6 text-center">
+                                                <div class="text-4xl mb-2">
+                                                    🧖‍♀️
+                                                </div>
+                                                <p class="font-medium text-stone-700">Esthétique</p>
+                                            </div>
+
+                                            <!-- fin du gros carreau  -->
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!--  section de stat -->
+            <div class="bg-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div class="text-center fade-in">
+                            <div class="font-heading text-5xl font-bold text-gradient mb-2">
+                                500+
+                            </div>
+                            <p class="text-stone-600">Élèves formés</p>
+                        </div>
+                        <div class="text-center fade-in stagger-1">
+                            <div class="font-heading text-5xl font-bold text-gradient mb-2">
+                                15
+                            </div>
+                            <p class="text-stone-600">Années d'expérience</p>
+                        </div>
+                        <div class="text-center fade-in stagger-2">
+                            <div class="font-heading text-5xl font-bold text-gradient mb-2">
+                                98%
+                            </div>
+                            <p class="text-stone-600">Taux de réussite</p>
+                        </div>
+                        <div class="text-center fade-in stagger-3">
+                            <div class="font-heading text-5xl font-bold text-gradient mb-2">
+                                12
+                            </div>
+                            <p class="text-stone-600">Formateurs experts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Why Choose Us -->
+            <div class="py-20 bg-stone-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Pourquoi nous choisir</p>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-stone-800">Une formation
+                            d'excellence</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl p-8 card-hover">
+                            <div
+                                class="w-16 h-16 gradient-gold rounded-2xl flex items-center justify-center mb-6 service-icon">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-heading text-2xl font-bold mb-4">Expertise reconnue</h3>
+                            <p class="text-stone-600 leading-relaxed">Nos formateurs sont des professionnels en
+                                activité, reconnus dans leur domaine.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8 card-hover">
+                            <div
+                                class="w-16 h-16 gradient-gold rounded-2xl flex items-center justify-center mb-6 service-icon">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-heading text-2xl font-bold mb-4">Équipements modernes</h3>
+                            <p class="text-stone-600 leading-relaxed">Des locaux équipés du matériel professionnel le
+                                plus récent du marché.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8 card-hover">
+                            <div
+                                class="w-16 h-16 gradient-gold rounded-2xl flex items-center justify-center mb-6 service-icon">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-heading text-2xl font-bold mb-4">Suivi personnalisé</h3>
+                            <p class="text-stone-600 leading-relaxed">Un accompagnement individuel pour garantir votre
+                                réussite professionnelle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Formations Page -->
+        <section id="page-formations" class="page hidden pt-20">
+            <div class="hero-pattern py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Nos programmes</p>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-stone-800 mb-6">Formations
+                            Professionnelles</h2>
+                        <p class="text-xl text-stone-600 max-w-2xl mx-auto">Des formations complètes pour maîtriser les
+                            métiers de la beauté et lancer votre carrière.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8"><!-- Formation Onglerie -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                            <div class="h-48 gradient-gold flex items-center justify-center"><span
+                                    class="text-8xl">💅</span>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-center gap-2 mb-4"><span
+                                        class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">Certification</span>
+                                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">3
+                                        mois</span>
+                                </div>
+                                <h3 class="font-heading text-2xl font-bold mb-4">Formation Onglerie</h3>
+                                <p class="text-stone-600 mb-6">Maîtrisez l'art de la manucure, pose de gel, résine, nail
+                                    art et techniques avancées.</p>
+                                <ul class="space-y-2 mb-6">
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Pose gel &amp; résine
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Nail art créatif
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Hygiène &amp; sécurité
+                                    </li>
+                                </ul><button onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> S'inscrire
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Formation Coiffure -->
+
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                            <div
+                                class="h-48 bg-gradient-to-br from-stone-700 to-stone-900 flex items-center justify-center">
+                                <span class="text-8xl">✂️</span>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-center gap-2 mb-4"><span
+                                        class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">Diplôme</span>
+                                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">12
+                                        mois</span>
+                                </div>
+                                <h3 class="font-heading text-2xl font-bold mb-4">Formation Coiffure</h3>
+                                <p class="text-stone-600 mb-6">Apprenez toutes les techniques de coupe, coloration,
+                                    coiffage et soins capillaires.</p>
+                                <ul class="space-y-2 mb-6">
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Coupes femmes &amp; hommes
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Coloration &amp; mèches
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Chignons &amp; coiffures événements
+                                    </li>
+                                </ul><button onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> S'inscrire
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Formation Maquillage -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                            <div
+                                class="h-48 bg-gradient-to-br from-rose-400 to-pink-600 flex items-center justify-center">
+                                <span class="text-8xl">💄</span>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-center gap-2 mb-4"><span
+                                        class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">Certification</span>
+                                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">6
+                                        mois</span>
+                                </div>
+                                <h3 class="font-heading text-2xl font-bold mb-4">Formation Maquillage</h3>
+                                <p class="text-stone-600 mb-6">Devenez maquilleur(se) professionnel(le) pour le
+                                    quotidien, événements et médias.</p>
+                                <ul class="space-y-2 mb-6">
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Maquillage jour &amp; soirée
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Maquillage mariée
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Maquillage TV &amp; photo
+                                    </li>
+                                </ul><button onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> S'inscrire
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Formation Esthétique -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                            <div
+                                class="h-48 bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center">
+                                <span class="text-8xl">🧖‍♀️</span>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-center gap-2 mb-4"><span
+                                        class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">Diplôme</span>
+                                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">12
+                                        mois</span>
+                                </div>
+                                <h3 class="font-heading text-2xl font-bold mb-4">Formation Esthétique</h3>
+                                <p class="text-stone-600 mb-6">Formation complète aux soins du visage, corps, épilation
+                                    et techniques avancées.</p>
+                                <ul class="space-y-2 mb-6">
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Soins visage &amp; corps
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Épilation toutes techniques
+                                    </li>
+                                    <li class="flex items-center gap-2 text-stone-600">
+                                        <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Massages bien-être
+                                    </li>
+                                </ul><button onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> S'inscrire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Page -->
+        <section id="page-services" class="page hidden pt-20">
+            <div class="hero-pattern py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Salon de beauté</p>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-stone-800 mb-6">Nos Services</h2>
+                        <p class="text-xl text-stone-600 max-w-2xl mx-auto">En plus de nos formations, notre institut
+                            propose des prestations de beauté réalisées par nos élèves sous supervision professionnelle.
+                        </p>
+                    </div>
+                    <!-- Services Grid -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"><!-- Service Manucure -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">💅</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Manucure</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Soins professionnels des mains avec vernis
+                                        classique ou semi-permanent.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Manucure simple : 5 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">(Nettoyage, limage, cuticules,
+                                            massage léger)</p>
+                                        <p class="text-stone-600">��� + vernis classique : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• + vernis gel : 12 000 FCFA</p>
+                                        <p class="text-stone-600">• Retrait vernis gel : 3 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Service Pédicure -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">�����</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Pédicure</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Soins complets des pieds et ongles avec
+                                        traitement des callosités.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Pédicure simple : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• + vernis classique : 8 000 FCFA</p>
+                                        <p class="text-stone-600">• + vernis gel : 12 000 FCFA</p>
+                                        <p class="text-stone-600">• Soin talons / callosités : 5 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Service Pose Ongles -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">✨</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Pose d'Ongles</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Pose de capsules, gel ou acrylique avec
+                                        options nail art.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Pose simple (capsules + vernis) : 12 000 FCFA</p>
+                                        <p class="text-stone-600">• Pose gel ou acrylique : 15 000 FCFA</p>
+                                        <p class="text-stone-600">• Pose gel + vernis gel : 22 000 FCFA</p>
+                                        <p class="text-stone-600">• Remplissage gel/acrylique : 10 000 FCFA</p>
+                                        <p class="text-stone-600">• Nail art : +2 000 à +5 000 FCFA selon complexité</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Service Coupe -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">✂️</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Coupe &amp; Brushing</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Coupe femme, homme, enfant avec brushing ou
+                                        coiffage.</p>
+                                    <p class="text-amber-700 font-semibold">À partir de 20€</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Coloration -->
+
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">🎨</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Coloration &amp; Mèches</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Coloration complète, balayage, mèches, patine
+                                        et soins.</p>
+                                    <p class="text-amber-700 font-semibold">À partir de 40€</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Maquillage -->
+
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">💄</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Maquillage</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Maquillage jour, soirée, mariage ou événement
+                                        spécial.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Maquillage jour : 7 000 - 10 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Naturel et lumineux</p>
+                                        <p class="text-stone-600">• Maquillage soirée : 10 000 - 15 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Glamour et intense</p>
+                                        <p class="text-stone-600">• Pose faux cils (bande) : 2 000 - 3 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Épilation -->
+
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">🌸</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Épilation</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Épilation cire visage, corps, maillot. Toutes
+                                        zones.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Sourcils : 2 000 FCFA</p>
+                                        <p class="text-stone-600">• Lèvre : 1 500 FCFA</p>
+                                        <p class="text-stone-600">• Aisselles : 3 000 FCFA</p>
+                                        <p class="text-stone-600">• Bras : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• Demi-jambes : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• Jambes complètes : 10 000 FCFA</p>
+                                        <p class="text-stone-600">• Maillot simple : 5 000 FCFA</p>
+                                        <p class="text-stone-600">• Maillot intégral : 10 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Service Soin Visage -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">🧴</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Soins Visage</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Nettoyage de peau, soins hydratants,anti-âge,
+                                        éclat.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Soin express (20-30 min) : 7 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Coup d'éclat rapide</p>
+                                        <p class="text-stone-600">• Soin complet (60 min) : 12 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Nettoyage profond + masque +
+                                            massage</p>
+                                        <p class="text-stone-600">• Soin hydratant/éclat : 10 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Hydratation intense</p>
+                                        <p class="text-stone-600">• Soin anti-acné : 13 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Purifiant + extraction</p>
+                                        <p class="text-stone-600">• Soin anti-âge/lifting : 15 000 FCFA</p>
+                                        <p class="text-stone-600 text-xs text-stone-500">Raffermissant et tonifiant</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Service Massage -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">💆‍♀️</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Massages Bien-être</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Massages relaxants, drainants, modelage
+                                        corps.</p>
+                                    <div class="space-y-2 text-sm">
+                                        <p class="text-stone-600">• Relaxant 30 min : 10 000 FCFA</p>
+                                        <p class="text-stone-600">• Relaxant 1h : 15 000 FCFA</p>
+                                        <p class="text-stone-600">• Dos &amp; épaules 30 min : 9 000 FCFA</p>
+                                        <p class="text-stone-600">• Jambes légères 30 min : 9 000 FCFA</p>
+                                        <p class="text-stone-600">• Pieds 20-30 min : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• Tête &amp; visage 20 min : 7 000 FCFA</p>
+                                        <p class="text-stone-600">• Premium 1h30 : 22 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- Service Extensions -->
+                        <div class="bg-white rounded-2xl p-6 card-hover border border-stone-200">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0 service-icon">
+                                    <span class="text-2xl">���️</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-xl font-bold mb-2">Extensions Cils</h3>
+                                    <p class="text-stone-600 text-sm mb-3">Pose complète, remplissage, rehaussement de
+                                        cils.</p>
+                                    <div class="space-y-1 text-sm">
+                                        <p class="text-amber-700 font-semibold">Pose Complète :</p>
+                                        <p class="text-stone-600">• Classique (cil à cil) : 10 000 FCFA</p>
+                                        <p class="text-stone-600">• Hybride (mix classique + volume) : 13 000 FCFA</p>
+                                        <p class="text-stone-600">• Volume Russe (2D–4D) : 16 000 FCFA</p>
+                                        <p class="text-amber-700 font-semibold pt-2">Remplissage :</p>
+                                        <p class="text-stone-600">• Classique : 5 000 FCFA</p>
+                                        <p class="text-stone-600">��� Hybride : 6 000 FCFA</p>
+                                        <p class="text-stone-600">• Volume : 8 000 FCFA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Info Banner -->
+                    <div class="bg-gradient-to-r from-stone-800 to-stone-900 rounded-3xl p-8 md:p-12 text-white">
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="font-heading text-3xl font-bold mb-4">Tarifs préférentiels</h3>
+                                <p class="text-stone-300 mb-6">Nos prestations sont réalisées par nos élèves en fin de
+                                    formation, sous la supervision de professionnels diplômés. Profitez de tarifs
+                                    avantageux tout en soutenant leur apprentissage.</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg><span class="text-sm">Qualité professionnelle</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg><span class="text-sm">Prix réduits</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-sm text-stone-400 mb-2">Réservez votre rendez-vous</p><button
+                                    onclick="showPage('contact')"
+                                    class="btn-primary px-8 py-4 rounded-full text-white font-semibold inline-flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg> Prendre rendez-vous </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Packs Page -->
+        <section id="page-packs" class="page hidden pt-20">
+            <div class="hero-pattern py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Offres spéciales</p>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-stone-800 mb-6">Nos Packs Beauté
+                        </h2>
+                        <p class="text-xl text-stone-600 max-w-2xl mx-auto">Des offres combinées avantageuses pour
+                            maximiser votre beauté avec des économies.</p>
+                    </div><!-- Packs Grid -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"><!-- Pack Glow Up Express -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-amber-200">
+                            <div
+                                class="h-32 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-300 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-2 right-4 text-4xl">
+                                        ✨
+                                    </div>
+                                    <div class="absolute bottom-4 left-2 text-3xl">
+                                        💫
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-amber-900 tracking-widest relative z-10">GLOW UP
+                                    EXPRESS</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold text-amber-700">25 000</span> <span
+                                            class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 29 000 FCFA</p>
+                                    <p class="text-amber-600 font-semibold text-sm mt-1">✓ Économisez 4 000 FCFA</p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin visage éclat</p>
+                                            <p class="text-xs text-stone-500">Hydratation intense (10 min)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Manucure simple</p>
+                                            <p class="text-xs text-stone-500">Vernis classique inclus</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Mise en beauté express</p>
+                                            <p class="text-xs text-stone-500">Maquillage jour lumineux</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Conseils personnalisés</p>
+                                            <p class="text-xs text-stone-500">Routine beauté adaptée</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 90 minutes</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div>
+                        <!-- Pack Beauté Complète -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-amber-400 ring-2 ring-amber-300 relative">
+                            <div
+                                class="absolute top-0 right-0 bg-amber-500 text-white px-4 py-1 rounded-bl-lg text-xs font-bold tracking-wide">
+                                BEST SELLER
+                            </div>
+                            <div
+                                class="h-32 bg-gradient-to-r from-rose-400 via-pink-400 to-fuchsia-400 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-3 right-5 text-4xl">
+                                        💎
+                                    </div>
+                                    <div class="absolute bottom-3 left-3 text-3xl">
+                                        🌸
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-white tracking-widest relative z-10">BEAUTÉ
+                                    COMPLÈTE</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">42
+                                            000</span> <span class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 50 000 FCFA</p>
+                                    <p class="text-rose-600 font-semibold text-sm mt-1">✓ Économisez 8 000 FCFA</p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin complet du visage</p>
+                                            <p class="text-xs text-stone-500">Nettoyage + masque + massage</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Manucure + Pédicure</p>
+                                            <p class="text-xs text-stone-500">Avec vernis classique</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Maquillage soirée</p>
+                                            <p class="text-xs text-stone-500">Glamour et intense</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Massage relaxant 30 min</p>
+                                            <p class="text-xs text-stone-500">Dos &amp; épaules</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 3h30</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div><!-- Pack Mariée Radieuse -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-amber-200">
+                            <div
+                                class="h-32 bg-gradient-to-r from-purple-300 via-pink-300 to-rose-300 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-2 right-4 text-4xl">
+                                        👑
+                                    </div>
+                                    <div class="absolute bottom-4 left-3 text-3xl">
+                                        💒
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-purple-900 tracking-widest relative z-10">MARIÉE
+                                    RADIEUSE</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold text-purple-700">65 000</span> <span
+                                            class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 78 000 FCFA</p>
+                                    <p class="text-purple-600 font-semibold text-sm mt-1">✓ Économisez 13 000 FCFA</p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin anti-âge/lifting</p>
+                                            <p class="text-xs text-stone-500">Raffermissant et tonifiant</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Pose complète extensions cils</p>
+                                            <p class="text-xs text-stone-500">Volume Russe 3D-4D</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Manucure gel Premium</p>
+                                            <p class="text-xs text-stone-500">Avec nail art mariée</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Maquillage mariée</p>
+                                            <p class="text-xs text-stone-500">Maquillage complet + touch-up</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Massage premium 1h30</p>
+                                            <p class="text-xs text-stone-500">Relaxation totale avant grand jour</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 5 heures</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div>
+                        <!-- Pack Soirée Élégante -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-amber-200">
+                            <div
+                                class="h-32 bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-3 right-4 text-4xl">
+                                        ✨
+                                    </div>
+                                    <div class="absolute bottom-4 left-2 text-3xl">
+                                        🎭
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-indigo-900 tracking-widest relative z-10">SOIRÉE
+                                    ÉLÉGANTE</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold text-indigo-700">35 000</span> <span
+                                            class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 42 000 FCFA</p>
+                                    <p class="text-indigo-600 font-semibold text-sm mt-1">✓ Économisez 7 000 FCFA</p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin hydratant/éclat</p>
+                                            <p class="text-xs text-stone-500">Hydratation intense du visage</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Manucure + vernis gel</p>
+                                            <p class="text-xs text-stone-500">Finish haute brillance</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Maquillage soirée</p>
+                                            <p class="text-xs text-stone-500">Glamour intense</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Pose faux cils volume</p>
+                                            <p class="text-xs text-stone-500">Extensions glamour instantanées</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 2h30</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div>
+                        <!-- Pack Bien-être Détente -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-amber-200">
+                            <div
+                                class="h-32 bg-gradient-to-r from-teal-300 via-emerald-300 to-green-300 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-3 right-4 text-4xl">
+                                        🧖
+                                    </div>
+                                    <div class="absolute bottom-4 left-2 text-3xl">
+                                        🌿
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-teal-900 tracking-widest relative z-10">BIEN-ÊTRE
+                                    DÉTENTE</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold text-teal-700">30 000</span> <span
+                                            class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 38 000 FCFA</p>
+                                    <p class="text-teal-600 font-semibold text-sm mt-1">✓ Économisez 8 000 FCFA</p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin complet visage</p>
+                                            <p class="text-xs text-stone-500">Nettoyage + masque + massage</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Massage relaxant 1h</p>
+                                            <p class="text-xs text-stone-500">Relaxation complète</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Épilation corps</p>
+                                            <p class="text-xs text-stone-500">Jambes complètes</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Pédicure + vernis gel</p>
+                                            <p class="text-xs text-stone-500">Soin des pieds premium</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 3 heures</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div>
+                        <!-- Pack Étudiant -->
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover border-2 border-blue-300 ring-2 ring-blue-200 relative">
+                            <div
+                                class="absolute top-0 right-0 bg-blue-500 text-white px-4 py-1 rounded-bl-lg text-xs font-bold tracking-wide">
+                                ÉTUDIANT
+                            </div>
+                            <div
+                                class="h-32 bg-gradient-to-r from-blue-400 via-cyan-400 to-sky-400 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20">
+                                    <div class="absolute top-3 right-5 text-4xl">
+                                        🎓
+                                    </div>
+                                    <div class="absolute bottom-3 left-3 text-3xl">
+                                        💙
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-blue-900 tracking-widest relative z-10">PACK
+                                    ÉTUDIANT</p>
+                            </div>
+                            <div class="p-8">
+                                <div class="mb-6">
+                                    <div class="flex items-baseline gap-2 mb-2"><span
+                                            class="font-heading text-4xl font-bold text-blue-700">12 000</span> <span
+                                            class="text-stone-600">FCFA</span>
+                                    </div>
+                                    <p class="text-stone-500 text-sm">au lieu de 18 000 FCFA</p>
+                                    <p class="text-blue-600 font-semibold text-sm mt-1">✓ Économisez 6 000 FCFA • -33%
+                                    </p>
+                                </div>
+                                <div class="space-y-3 mb-8">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Soin visage express</p>
+                                            <p class="text-xs text-stone-500">Hydratation et éclat (20 min)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Manucure simple</p>
+                                            <p class="text-xs text-stone-500">Vernis classique inclus</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Maquillage jour naturel</p>
+                                            <p class="text-xs text-stone-500">Subtil et lumineux</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor"
+                                            viewbox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-stone-800">Épilation sourcils</p>
+                                            <p class="text-xs text-stone-500">Mise en forme professionnelle</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+                                    <p class="text-xs text-blue-700 font-semibold">📚 Conditions : Sur présentation de
+                                        carte étudiant valide</p>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4 text-center">Durée totale : 1h15</p><button
+                                    onclick="showPage('contact')"
+                                    class="w-full btn-primary py-3 rounded-xl text-white font-semibold"> Réserver ce
+                                    pack </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- How it works -->
+                    <div class="bg-gradient-to-r from-stone-800 to-stone-900 rounded-3xl p-8 md:p-12 text-white">
+                        <h3 class="font-heading text-3xl font-bold mb-8 text-center">Comment ça marche ?</h3>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto">
+                                    <span class="text-2xl">📞</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">1. Réservez</h4>
+                                <p class="text-stone-300 text-sm">Cliquez sur "Réserver" ou contactez-nous directement
+                                    pour fixer votre rendez-vous.</p>
+                            </div>
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto">
+                                    <span class="text-2xl">💆‍♀️</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">2. Détendez-vous</h4>
+                                <p class="text-stone-300 text-sm">Profitez d'une expérience beauté complète réalisée par
+                                    nos professionnels formés.</p>
+                            </div>
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto">
+                                    <span class="text-2xl">✨</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">3. Rayonnez</h4>
+                                <p class="text-stone-300 text-sm">Repartez transformée avec les meilleurs résultats
+                                    beauté possibles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Page -->
+        <section id="page-contact" class="page hidden pt-20">
+            <div class="hero-pattern py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="text-sm tracking-[0.3em] uppercase text-amber-700 mb-4">Contactez-nous</p>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-stone-800 mb-6">Nous Contacter</h2>
+                        <p class="text-xl text-stone-600 max-w-2xl mx-auto">Une question sur nos formations ou services
+                            ? N'hésitez pas à nous contacter.</p>
+                    </div>
+                    <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Form -->
+                        <div class="bg-white rounded-3xl p-8 shadow-lg">
+                            <h3 class="font-heading text-2xl font-bold mb-6">Envoyez-nous un message</h3>
+                            <form id="contact-form" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div><label for="firstName"
+                                            class="block text-sm font-medium text-stone-700 mb-2">Prénom</label> <input
+                                            type="text" id="firstName" name="firstName"
+                                            class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                            placeholder="Votre prénom" required>
+                                    </div>
+                                    <div><label for="lastName"
+                                            class="block text-sm font-medium text-stone-700 mb-2">Nom</label> <input
+                                            type="text" id="lastName" name="lastName"
+                                            class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                            placeholder="Votre nom" required>
+                                    </div>
+                                </div>
+                                <div><label for="email"
+                                        class="block text-sm font-medium text-stone-700 mb-2">Email</label> <input
+                                        type="email" id="email" name="email"
+                                        class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                        placeholder="votre@email.com" required>
+                                </div>
+                                <div><label for="subject"
+                                        class="block text-sm font-medium text-stone-700 mb-2">Sujet</label> <select
+                                        id="subject" name="subject"
+                                        class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                        required>
+                                        <option value="">Sélectionnez un sujet</option>
+                                        <option value="formation">Renseignements formations</option>
+                                        <option value="inscription">Inscription</option>
+                                        <option value="rdv">Rendez-vous salon</option>
+                                        <option value="autre">Autre demande</option>
+                                    </select>
+                                </div>
+                                <div><label for="message"
+                                        class="block text-sm font-medium text-stone-700 mb-2">Message</label> <textarea
+                                        id="message" name="message" rows="4"
+                                        class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all resize-none"
+                                        placeholder="Votre message..." required></textarea>
+                                </div><button type="submit"
+                                    class="w-full btn-primary py-4 rounded-xl text-white font-semibold"> Envoyer le
+                                    message </button>
+                            </form>
+                            <div id="form-success"
+                                class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+                                ✓ Votre message a été envoyé avec succès !
+                            </div>
+                        </div>
+                        <!-- Contact Info -->
+                        <div class="space-y-8">
+                            <div class="bg-white rounded-3xl p-8 shadow-lg">
+                                <h3 class="font-heading text-2xl font-bold mb-6">Informations de contact</h3>
+                                <div class="space-y-6">
+                                    <div class="flex items-start gap-4">
+                                        <div
+                                            class="w-12 h-12 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                                viewbox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-stone-800">Adresse</h4>
+                                            <p class="text-stone-600">23 Rue sibiti<br>
+                                                plateaux des 15ans, Moungali</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div
+                                            class="w-12 h-12 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                                viewbox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-stone-800">Téléphone</h4>
+                                            <p id="contact-phone" class="text-stone-600">+33 1 23 45 67 89</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div
+                                            class="w-12 h-12 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                                viewbox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-stone-800">Email</h4>
+                                            <p id="contact-email" class="text-stone-600">contact@beaute-academie.fr</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-3xl p-8 shadow-lg">
+                                <h3 class="font-heading text-2xl font-bold mb-6">Horaires d'ouverture</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center py-2 border-b border-stone-100"><span
+                                            class="text-stone-600">Lundi - Vendredi</span> <span
+                                            class="font-semibold text-stone-800">9h00 - 18h00</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-stone-100"><span
+                                            class="text-stone-600">Samedi</span> <span
+                                            class="font-semibold text-stone-800">9h00 - 17h00</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2"><span
+                                            class="text-stone-600">Dimanche</span> <span
+                                            class="font-semibold text-stone-800">Fermé</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- pied de page -->
+        <footer class="bg-stone-900 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8 mb-12">
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 gradient-gold rounded-full flex items-center justify-center">
+                                <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 id="footer-title" class="font-heading text-2xl font-bold">Beauté Académie</h3>
+                                <p class="text-sm text-stone-400">Institut de Formation</p>
+                            </div>
+                        </div>
+                        <p id="footer-slogan" class="text-stone-400 max-w-md">L'excellence au service de votre beauté.
+                            Rejoignez-nous et transformez votre passion en métier.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4">Liens rapides</h4>
+                        <ul class="space-y-2 text-stone-400">
+                            <li><button onclick="showPage('home')"
+                                    class="hover:text-amber-400 transition-colors">Accueil</button></li>
+                            <li><button onclick="showPage('formations')"
+                                    class="hover:text-amber-400 transition-colors">Formations</button></li>
+                            <li><button onclick="showPage('services')"
+                                    class="hover:text-amber-400 transition-colors">Services</button></li>
+                            <li><button onclick="showPage('packs')"
+                                    class="hover:text-amber-400 transition-colors">Packs</button></li>
+                            <li><button onclick="showPage('contact')"
+                                    class="hover:text-amber-400 transition-colors">Contact</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4">Formations</h4>
+                        <ul class="space-y-2 text-stone-400">
+                            <li><button onclick="showPage('formations')"
+                                    class="hover:text-amber-400 transition-colors">Onglerie</button></li>
+                            <li><button onclick="showPage('formations')"
+                                    class="hover:text-amber-400 transition-colors">Coiffure</button></li>
+                            <li><button onclick="showPage('formations')"
+                                    class="hover:text-amber-400 transition-colors">Maquillage</button></li>
+                            <li><button onclick="showPage('formations')"
+                                    class="hover:text-amber-400 transition-colors">Esthétique</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-stone-800 pt-8 text-center text-stone-500 text-sm">
+                    <p>© 2024 Beauté Académie. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        // Default configuration
+        const defaultConfig = {
+            institute_name: 'Blessing\'s Académie',
+            institute_slogan: "L'excellence au service de votre beauté",
+            contact_phone: '+33 1 23 45 67 89',
+            contact_email: 'contact@beaute-academie.fr',
+            background_color: '#fafaf9',
+            surface_color: '#ffffff',
+            text_color: '#292524',
+            primary_action_color: '#d4a574',
+            secondary_action_color: '#78716c'
+        };
+
+        let config = { ...defaultConfig };
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Show success message
+            document.getElementById('form-success').classList.remove('hidden');
+
+            // Reset form
+            this.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('form-success').classList.add('hidden');
+            }, 5000);
+        });
+
+        // Config change handler
+        async function onConfigChange(newConfig) {
+            config = { ...config, ...newConfig };
+
+            // Update institute name
+            const navTitle = document.getElementById('nav-title');
+            const heroTitle = document.getElementById('hero-title');
+            const footerTitle = document.getElementById('footer-title');
+
+            if (navTitle) navTitle.textContent = config.institute_name || defaultConfig.institute_name;
+            if (heroTitle) {
+                const name = config.institute_name || defaultConfig.institute_name;
+                const parts = name.split(' ');
+                if (parts.length > 1) {
+                    heroTitle.innerHTML = `${parts[0]}<br><span class="text-gradient">${parts.slice(1).join(' ')}</span>`;
+                } else {
+                    heroTitle.innerHTML = `<span class="text-gradient">${name}</span>`;
+                }
+            }
+            if (footerTitle) footerTitle.textContent = config.institute_name || defaultConfig.institute_name;
+
+            // Update slogan
+            const heroSlogan = document.getElementById('hero-slogan');
+            const footerSlogan = document.getElementById('footer-slogan');
+            const slogan = config.institute_slogan || defaultConfig.institute_slogan;
+
+            if (heroSlogan) heroSlogan.textContent = slogan + '. Formez-vous aux métiers de la beauté avec des professionnels passionnés.';
+            if (footerSlogan) footerSlogan.textContent = slogan + '. Rejoignez-nous et transformez votre passion en métier.';
+
+            // Update contact info
+            const contactPhone = document.getElementById('contact-phone');
+            const contactEmail = document.getElementById('contact-email');
+
+            if (contactPhone) contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+            if (contactEmail) contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+        }
+
+        // Map to capabilities
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            config.surface_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            config.primary_action_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            config.secondary_action_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        // Map to edit panel values
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['institute_name', config.institute_name || defaultConfig.institute_name],
+                ['institute_slogan', config.institute_slogan || defaultConfig.institute_slogan],
+                ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+                ['contact_email', config.contact_email || defaultConfig.contact_email]
+            ]);
+        }
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9cb22f43f6ef6fcc',t:'MTc3MDYyNzcxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
